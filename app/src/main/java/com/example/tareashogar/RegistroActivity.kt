@@ -142,7 +142,6 @@ class RegistroActivity : AppCompatActivity() {
     }
     fun btnIrLoginOnClick(view: View)
     {
-        val intent = Intent(this, ListaActivity::class.java)
-        startActivity(intent)
+        finish()
     }
 }

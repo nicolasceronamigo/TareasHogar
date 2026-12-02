@@ -26,8 +26,7 @@ class ListaActivity : AppCompatActivity() {
     }
     fun btnLogoutOnClick(view: View)
     {
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
+        finish()
     }
     fun btnDetalleOnClick(view: View)
     {

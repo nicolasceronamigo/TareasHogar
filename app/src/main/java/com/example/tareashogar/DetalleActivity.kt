@@ -21,7 +21,6 @@ class DetalleActivity : AppCompatActivity() {
     }
     fun btnListaOnClick(view: View)
     {
-        val intent = Intent(this, ListaActivity::class.java)
-        startActivity(intent)
+        finish()
     }
 }

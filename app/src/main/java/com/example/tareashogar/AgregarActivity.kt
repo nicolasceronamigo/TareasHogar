@@ -178,7 +178,6 @@ class AgregarActivity : AppCompatActivity() {
     }
     fun btnCancelarAgregarOnClick(view: View)
     {
-        val intent = Intent(this, ListaActivity::class.java)
-        startActivity(intent)
+        finish()
     }
 }
