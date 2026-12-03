@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "842383409536",
+    "project_id": "tareahogar-652ac",
+    "storage_bucket": "tareahogar-652ac.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:842383409536:android:75c7819d4637fc38644165",
+        "android_client_info": {
+          "package_name": "com.example.tareashogar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHmv3R1O5JnEkwWI7GNA5DtLgm_4NPOpY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
