@@ -6,10 +6,13 @@ import android.util.Patterns
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
@@ -53,6 +56,12 @@ class MainActivity : AppCompatActivity() {
 
             startActivity(intent)
         }
+        val auth = FirebaseAuth.getInstance()
+        if (auth.currentUser != null) {
+            val intent = Intent(this, ListaActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
     }
     fun btnIngresarOnClick(view: View)
     {
@@ -79,10 +88,20 @@ class MainActivity : AppCompatActivity() {
             edtContrasena.requestFocus()
             return
         }
-
         // endregion
-        val intent = Intent(this, ListaActivity::class.java)
-        startActivity(intent)
+
+        val auth = FirebaseAuth.getInstance()
+        auth.signInWithEmailAndPassword(correo, contrasena)
+            .addOnCompleteListener(this) { tarea ->
+                if (tarea.isSuccessful) {
+                    Toast.makeText(this, "Hola, $correo", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this, ListaActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(this, "Correo o contraseña incorrectos", Toast.LENGTH_LONG).show()
+                }
+            }
     }
     fun btnRegistrarOnClick(view: View)
     {
