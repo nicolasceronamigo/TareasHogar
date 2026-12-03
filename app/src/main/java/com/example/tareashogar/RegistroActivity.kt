@@ -12,6 +12,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import com.google.firebase.auth.UserProfileChangeRequest
+
 class RegistroActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -137,12 +141,87 @@ class RegistroActivity : AppCompatActivity() {
                 else -> ""
             }
 
-        // CONFIRMAR VALIDACIONES
-        Toast.makeText(
-            this,
-            "$nombre - $organizacionSeleccionada",
-            Toast.LENGTH_LONG
-        ).show()
+        // CREAR CUENTA EN FIREBASE
+        val auth = FirebaseAuth.getInstance()
+
+        auth.createUserWithEmailAndPassword(correo, contrasena)
+            .addOnCompleteListener(this) { tarea ->
+
+                if (tarea.isSuccessful) {
+
+                    // OBTENER USUARIO REGISTRADO
+                    val usuario = auth.currentUser
+
+                    if (usuario != null) {
+
+                        // CONFIGURAR NOMBRE DEL PERFIL
+                        val perfil = UserProfileChangeRequest.Builder()
+                            .setDisplayName(nombre)
+                            .build()
+
+                        // ACTUALIZAR PERFIL EN FIREBASE
+                        usuario.updateProfile(perfil)
+                            .addOnCompleteListener(this) { actualizacion ->
+
+                                // CERRAR SESION
+                                auth.signOut()
+
+
+                                if (actualizacion.isSuccessful) {
+
+                                    Toast.makeText(
+                                        this,
+                                        "¡Cuenta creada correctamente!\n" +
+                                                "$nombre · $organizacionSeleccionada",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+
+                                } else {
+
+                                    Toast.makeText(
+                                        this,
+                                        "Cuenta creada, pero no se pudo guardar el nombre.",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+
+                                // VOLVER AL LOGIN
+                                finish()
+                            }
+
+                    } else {
+
+                        auth.signOut()
+
+                        Toast.makeText(
+                            this,
+                            "No se pudo recuperar el usuario registrado.",
+                            Toast.LENGTH_LONG
+                        ).show()
+
+                        finish()
+                    }
+
+                } else {
+
+                    // VALIDAR SI EL CORREO YA EXISTE
+                    if (tarea.exception is FirebaseAuthUserCollisionException) {
+
+                        edtCorreo.error =
+                            "Este correo ya está registrado"
+
+                        edtCorreo.requestFocus()
+
+                    } else {
+
+                        Toast.makeText(
+                            this,
+                            "No se pudo crear la cuenta. Revisa tu conexión.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+            }
     }
 
     // VOLVER AL LOGIN
