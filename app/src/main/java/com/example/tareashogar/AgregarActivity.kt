@@ -154,9 +154,8 @@ class AgregarActivity : AppCompatActivity() {
 
         // MOSTRAR RESULTADO
         val mensaje =
-            "Opción seleccionada: $categoria\n" +
-                    "Tarea sugerida: $opcionSpinner\n" +
-                    "Texto buscado: $textoBusqueda"
+            "Cat.: $categoria | Sug.: $opcionSpinner\n" +
+                    "Buscado: $textoBusqueda"
 
         Toast.makeText(
             this,
