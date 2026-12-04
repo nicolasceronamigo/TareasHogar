@@ -33,6 +33,7 @@
                 android:layout_weight="1"
                 android:text="@string/ia_titulo" />
 
+            <!-- BOTON VOLVER -->
             <ImageButton
                 android:id="@+id/btnIAALista"
                 android:layout_width="48dp"
@@ -43,8 +44,10 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/x"
                 app:tint="?attr/colorOnSurface"
-                android:onClick="btnListaOnClick"/>
+                android:onClick="btnListaOnClick" />
+
         </LinearLayout>
+
         <!-- SUBTITULO -->
         <TextView
             android:id="@+id/txtSubtituloIA"
@@ -85,7 +88,8 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="20dp"
-            android:text="@string/ia_boton" />
+            android:text="@string/ia_boton"
+            android:onClick="btnPreguntarIAOnClick" />
 
         <!-- TITULO RESPUESTA -->
         <TextView

@@ -108,7 +108,8 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="8dp"
-            android:text="@string/agregar_buscar" />
+            android:text="@string/agregar_buscar"
+            android:onClick="btnBuscarTareaOnClick" />
 
         <!-- FRECUENCIA -->
         <TextView
@@ -218,7 +219,8 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="20dp"
-            android:text="@string/agregar_boton" />
+            android:text="@string/agregar_boton"
+            android:onClick="btnGuardarTareaOnClick" />
 
         <!-- CANCELAR -->
         <TextView
@@ -232,7 +234,8 @@
             android:textColor="?attr/colorPrimary"
             android:textSize="14sp"
             android:clickable="true"
-            android:focusable="true" />
+            android:focusable="true"
+            android:onClick="btnCancelarAgregarOnClick" />
 
     </LinearLayout>
 

@@ -4,11 +4,9 @@ import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.EditText
 import android.widget.RadioGroup
 import android.widget.Spinner
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
@@ -26,7 +24,6 @@ class AgregarActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
-
         setContentView(R.layout.activity_agregar)
 
         // CONFIGURAR MARGENES DE PANTALLA
@@ -49,41 +46,16 @@ class AgregarActivity : AppCompatActivity() {
         }
 
         // CONECTAR COMPONENTES
-        val spnZona = findViewById<Spinner>(R.id.spnZona)
-        val edtNuevaZona = findViewById<EditText>(R.id.edtNuevaZona)
+        val spnCategoria =
+            findViewById<Spinner>(R.id.spnCategoria)
 
-        val spnCategoria = findViewById<Spinner>(R.id.spnCategoria)
-
-        spnTarea = findViewById(R.id.spnTarea)
+        spnTarea =
+            findViewById(R.id.spnTarea)
 
         edtTareaPersonalizada =
             findViewById(R.id.edtTareaPersonalizada)
 
-        val btnBuscarTarea =
-            findViewById<Button>(R.id.btnBuscarTarea)
-
-        val edtFrecuenciaCantidad =
-            findViewById<EditText>(R.id.edtFrecuenciaCantidad)
-
-        val spnUnidadFrecuencia =
-            findViewById<Spinner>(R.id.spnUnidadFrecuencia)
-
-        val spnResponsable =
-            findViewById<Spinner>(R.id.spnResponsable)
-
-        val swRecordatorio =
-            findViewById<MaterialSwitch>(R.id.swRecordatorio)
-
-        val rgPrioridad =
-            findViewById<RadioGroup>(R.id.rgPrioridad)
-
-        val btnGuardarTarea =
-            findViewById<Button>(R.id.btnGuardarTarea)
-
-        val txtCancelarAgregar =
-            findViewById<TextView>(R.id.txtCancelarAgregar)
-
-        // SELECCIONAR UNA SUGERENCIA
+        // SELECCIONAR TAREA SUGERIDA
         spnTarea.onItemSelectedListener =
             object : AdapterView.OnItemSelectedListener {
 
@@ -95,13 +67,13 @@ class AgregarActivity : AppCompatActivity() {
                 ) {
                     if (position > 0) {
                         edtTareaPersonalizada.text.clear()
+                        edtTareaPersonalizada.error = null
                     }
                 }
 
                 override fun onNothingSelected(
                     parent: AdapterView<*>?
-                ) {
-                }
+                ) = Unit
             }
 
         // ACTUALIZAR TAREAS SEGUN CATEGORIA
@@ -121,238 +93,274 @@ class AgregarActivity : AppCompatActivity() {
 
                 override fun onNothingSelected(
                     parent: AdapterView<*>?
-                ) {
-                }
+                ) = Unit
             }
 
-        // CARGAR SUGERENCIAS INICIALES
-        cargarTareas(spnCategoria.selectedItem.toString())
-
-        // BOTON BUSCAR
-        btnBuscarTarea.setOnClickListener {
-
-            val categoria =
-                spnCategoria.selectedItem.toString()
-
-            // VALIDAR CATEGORIA
-            if (spnCategoria.selectedItemPosition == 0) {
-
-                Toast.makeText(
-                    this,
-                    "Selecciona una categoría antes de buscar",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                return@setOnClickListener
-            }
-
-            val textoBusqueda =
-                edtTareaPersonalizada.text.toString().trim()
-
-            // FILTRAR SUGERENCIAS
-            val resultados = cargarTareas(
-                categoria,
-                textoBusqueda
-            )
-
-            if (textoBusqueda.isEmpty()) {
-
-                Toast.makeText(
-                    this,
-                    "Se muestran las tareas sugeridas para $categoria",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-            } else if (resultados > 0) {
-
-                Toast.makeText(
-                    this,
-                    "Se encontraron $resultados sugerencias. Selecciona una.",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-            } else {
-
-                Toast.makeText(
-                    this,
-                    "No encontramos coincidencias. Puedes guardar tu tarea personalizada.",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        }
-
-        // BOTON GUARDAR
-        btnGuardarTarea.setOnClickListener {
-
-            // LEER CAMPOS
-            val zonaSeleccionada =
-                spnZona.selectedItem.toString()
-
-            val nuevaZona =
-                edtNuevaZona.text.toString().trim()
-
-            val categoriaSeleccionada =
-                spnCategoria.selectedItem.toString()
-
-            val tareaSeleccionada =
-                spnTarea.selectedItem.toString()
-
-            val tareaPersonalizada =
-                edtTareaPersonalizada.text.toString().trim()
-
-            val frecuenciaCantidad =
-                edtFrecuenciaCantidad.text.toString().trim()
-
-            val unidadFrecuencia =
-                spnUnidadFrecuencia.selectedItem.toString()
-
-            val responsableSeleccionado =
-                spnResponsable.selectedItem.toString()
-
-            val recordatorioActivo =
-                swRecordatorio.isChecked
-
-            // VALIDAR ZONA
-            if (spnZona.selectedItemPosition == 0) {
-
-                Toast.makeText(
-                    this,
-                    "Selecciona una zona",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                return@setOnClickListener
-            }
-
-            if (
-                zonaSeleccionada == "Otro espacio" &&
-                nuevaZona.isEmpty()
-            ) {
-
-                edtNuevaZona.error =
-                    "Escribe una nueva zona"
-
-                edtNuevaZona.requestFocus()
-
-                return@setOnClickListener
-            }
-
-            // VALIDAR CATEGORIA
-            if (spnCategoria.selectedItemPosition == 0) {
-
-                Toast.makeText(
-                    this,
-                    "Selecciona una categoría",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                return@setOnClickListener
-            }
-
-            // VALIDAR TAREA
-            if (
-                spnTarea.selectedItemPosition == 0 &&
-                tareaPersonalizada.isEmpty()
-            ) {
-
-                edtTareaPersonalizada.error =
-                    "Selecciona o escribe una tarea"
-
-                edtTareaPersonalizada.requestFocus()
-
-                return@setOnClickListener
-            }
-
-            // VALIDAR FRECUENCIA
-            if (frecuenciaCantidad.isEmpty()) {
-
-                edtFrecuenciaCantidad.error =
-                    "Ingresa una frecuencia"
-
-                edtFrecuenciaCantidad.requestFocus()
-
-                return@setOnClickListener
-            }
-
-            val cantidad =
-                frecuenciaCantidad.toIntOrNull()
-
-            if (cantidad == null || cantidad <= 0) {
-
-                edtFrecuenciaCantidad.error =
-                    "Ingresa un número válido"
-
-                edtFrecuenciaCantidad.requestFocus()
-
-                return@setOnClickListener
-            }
-
-            // VALIDAR PRIORIDAD
-            if (rgPrioridad.checkedRadioButtonId == -1) {
-
-                Toast.makeText(
-                    this,
-                    "Selecciona una prioridad",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                return@setOnClickListener
-            }
-
-            // OBTENER PRIORIDAD
-            val prioridadSeleccionada =
-                when (rgPrioridad.checkedRadioButtonId) {
-
-                    R.id.rbPrioridadBaja -> "Baja"
-                    R.id.rbPrioridadMedia -> "Media"
-                    R.id.rbPrioridadAlta -> "Alta"
-
-                    else -> ""
-                }
-
-            // DETERMINAR ZONA FINAL
-            val zonaFinal =
-                if (zonaSeleccionada == "Otro espacio") {
-                    nuevaZona
-                } else {
-                    zonaSeleccionada
-                }
-
-            // DETERMINAR TAREA FINAL
-            val tareaFinal =
-                if (tareaPersonalizada.isNotEmpty()) {
-                    tareaPersonalizada
-                } else {
-                    tareaSeleccionada
-                }
-
-            // CONSTRUIR RESUMEN
-            val resumen =
-                "Zona: $zonaFinal\n" +
-                        "Categoría: $categoriaSeleccionada\n" +
-                        "Tarea: $tareaFinal\n" +
-                        "Frecuencia: $cantidad $unidadFrecuencia\n" +
-                        "Responsable: $responsableSeleccionado\n" +
-                        "Prioridad: $prioridadSeleccionada\n" +
-                        "Recordatorio: ${if (recordatorioActivo) "Sí" else "No"}\n\n" +
-                        "Los datos fueron validados correctamente.\n" +
-                        "Esta versión todavía no almacena la tarea."
-
-            // MOSTRAR RESULTADO
-            AlertDialog.Builder(this)
-                .setTitle("Tarea validada correctamente")
-                .setMessage(resumen)
-                .setPositiveButton("Entendido", null)
-                .show()
-        }
-
-        // CANCELAR
-        txtCancelarAgregar.setOnClickListener {
-            finish()
-        }
+        // CARGAR OPCIONES INICIALES
+        cargarTareas(
+            spnCategoria.selectedItem.toString()
+        )
     }
 
-    // CARGAR Y FILTRAR TAREAS SEGUN CATEGORIA
+    // BUSCAR TAREA
+    fun btnBuscarTareaOnClick(view: View) {
+
+        val spnCategoria =
+            findViewById<Spinner>(R.id.spnCategoria)
+
+        val textoBusqueda =
+            edtTareaPersonalizada.text.toString().trim()
+
+        // VALIDAR CAMPO VACIO
+        if (textoBusqueda.isEmpty()) {
+
+            edtTareaPersonalizada.error =
+                "Escribe qué tarea deseas buscar"
+
+            edtTareaPersonalizada.requestFocus()
+
+            return
+        }
+
+        // VALIDAR CATEGORIA
+        if (spnCategoria.selectedItemPosition == 0) {
+
+            Toast.makeText(
+                this,
+                "Selecciona una categoría antes de buscar",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        // OBTENER OPCION DEL SPINNER
+        val categoria =
+            spnCategoria.selectedItem.toString()
+
+        // FILTRAR SUGERENCIAS
+        val resultados =
+            cargarTareas(categoria, textoBusqueda)
+
+        // OBTENER PRIMERA OPCION ENCONTRADA
+        val opcionSpinner = if (resultados > 0) {
+
+            spnTarea.adapter.getItem(1).toString()
+
+        } else {
+
+            "Sin coincidencias"
+        }
+
+        // MOSTRAR RESULTADO
+        val mensaje =
+            "Opción seleccionada: $categoria\n" +
+                    "Tarea sugerida: $opcionSpinner\n" +
+                    "Texto buscado: $textoBusqueda"
+
+        Toast.makeText(
+            this,
+            mensaje,
+            Toast.LENGTH_LONG
+        ).show()
+    }
+
+    // GUARDAR TAREA
+    fun btnGuardarTareaOnClick(view: View) {
+
+        // CONECTAR COMPONENTES
+        val spnZona =
+            findViewById<Spinner>(R.id.spnZona)
+
+        val edtNuevaZona =
+            findViewById<EditText>(R.id.edtNuevaZona)
+
+        val spnCategoria =
+            findViewById<Spinner>(R.id.spnCategoria)
+
+        val edtFrecuenciaCantidad =
+            findViewById<EditText>(R.id.edtFrecuenciaCantidad)
+
+        val spnUnidadFrecuencia =
+            findViewById<Spinner>(R.id.spnUnidadFrecuencia)
+
+        val spnResponsable =
+            findViewById<Spinner>(R.id.spnResponsable)
+
+        val swRecordatorio =
+            findViewById<MaterialSwitch>(R.id.swRecordatorio)
+
+        val rgPrioridad =
+            findViewById<RadioGroup>(R.id.rgPrioridad)
+
+        // LEER CAMPOS
+        val zonaSeleccionada =
+            spnZona.selectedItem.toString()
+
+        val nuevaZona =
+            edtNuevaZona.text.toString().trim()
+
+        val categoriaSeleccionada =
+            spnCategoria.selectedItem.toString()
+
+        val tareaSeleccionada =
+            spnTarea.selectedItem.toString()
+
+        val tareaPersonalizada =
+            edtTareaPersonalizada.text.toString().trim()
+
+        val frecuenciaCantidad =
+            edtFrecuenciaCantidad.text.toString().trim()
+
+        val unidadFrecuencia =
+            spnUnidadFrecuencia.selectedItem.toString()
+
+        val responsableSeleccionado =
+            spnResponsable.selectedItem.toString()
+
+        val recordatorioActivo =
+            swRecordatorio.isChecked
+
+        // VALIDAR ZONA
+        if (spnZona.selectedItemPosition == 0) {
+
+            Toast.makeText(
+                this,
+                "Selecciona una zona",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        if (
+            zonaSeleccionada == "Otro espacio" &&
+            nuevaZona.isEmpty()
+        ) {
+
+            edtNuevaZona.error =
+                "Escribe una nueva zona"
+
+            edtNuevaZona.requestFocus()
+
+            return
+        }
+
+        // VALIDAR CATEGORIA
+        if (spnCategoria.selectedItemPosition == 0) {
+
+            Toast.makeText(
+                this,
+                "Selecciona una categoría",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        // VALIDAR TAREA
+        if (
+            spnTarea.selectedItemPosition == 0 &&
+            tareaPersonalizada.isEmpty()
+        ) {
+
+            edtTareaPersonalizada.error =
+                "Selecciona o escribe una tarea"
+
+            edtTareaPersonalizada.requestFocus()
+
+            return
+        }
+
+        // VALIDAR FRECUENCIA
+        if (frecuenciaCantidad.isEmpty()) {
+
+            edtFrecuenciaCantidad.error =
+                "Ingresa una frecuencia"
+
+            edtFrecuenciaCantidad.requestFocus()
+
+            return
+        }
+
+        val cantidad =
+            frecuenciaCantidad.toIntOrNull()
+
+        if (cantidad == null || cantidad <= 0) {
+
+            edtFrecuenciaCantidad.error =
+                "Ingresa un número válido"
+
+            edtFrecuenciaCantidad.requestFocus()
+
+            return
+        }
+
+        // VALIDAR PRIORIDAD
+        if (rgPrioridad.checkedRadioButtonId == -1) {
+
+            Toast.makeText(
+                this,
+                "Selecciona una prioridad",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        // OBTENER PRIORIDAD
+        val prioridadSeleccionada =
+            when (rgPrioridad.checkedRadioButtonId) {
+
+                R.id.rbPrioridadBaja -> "Baja"
+                R.id.rbPrioridadMedia -> "Media"
+                R.id.rbPrioridadAlta -> "Alta"
+
+                else -> ""
+            }
+
+        // DETERMINAR ZONA FINAL
+        val zonaFinal =
+            if (zonaSeleccionada == "Otro espacio") {
+                nuevaZona
+            } else {
+                zonaSeleccionada
+            }
+
+        // DETERMINAR TAREA FINAL
+        val tareaFinal =
+            if (tareaPersonalizada.isNotEmpty()) {
+                tareaPersonalizada
+            } else {
+                tareaSeleccionada
+            }
+
+        // CONSTRUIR RESUMEN
+        val resumen =
+            "Zona: $zonaFinal\n" +
+                    "Categoría: $categoriaSeleccionada\n" +
+                    "Tarea: $tareaFinal\n" +
+                    "Frecuencia: $cantidad $unidadFrecuencia\n" +
+                    "Responsable: $responsableSeleccionado\n" +
+                    "Prioridad: $prioridadSeleccionada\n" +
+                    "Recordatorio: ${if (recordatorioActivo) "Sí" else "No"}\n\n" +
+                    "Los datos fueron validados correctamente.\n" +
+                    "Esta versión todavía no almacena la tarea."
+
+        // MOSTRAR RESULTADO
+        AlertDialog.Builder(this)
+            .setTitle("Tarea validada correctamente")
+            .setMessage(resumen)
+            .setPositiveButton("Entendido", null)
+            .show()
+    }
+
+    // CANCELAR Y VOLVER A LISTA
+    fun btnCancelarAgregarOnClick(view: View) {
+        finish()
+    }
+
+    // CARGAR Y FILTRAR TAREAS
     private fun cargarTareas(
         categoria: String,
         filtro: String = ""
@@ -399,7 +407,7 @@ class AgregarActivity : AppCompatActivity() {
             else -> emptyList()
         }
 
-        // APLICAR FILTRO DE BUSQUEDA
+        // FILTRAR RESULTADOS
         val resultados = if (filtro.isBlank()) {
 
             sugerencias
