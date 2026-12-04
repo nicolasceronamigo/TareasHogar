@@ -44,6 +44,7 @@
     <string name="prioridad_alta">Alta</string>
     <string name="agregar_boton">Guardar tarea</string>
     <string name="agregar_cancelar">Cancelar</string>
+    <string name="agregar_buscar">Buscar</string>
     <string name="agregar_frecuencia_hint">3</string>
 
     <!-- ZONAS DEL HOGAR -->

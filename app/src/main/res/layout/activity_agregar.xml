@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/pantallaAgregar"
+    android:id="@+id/layAgregar"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
@@ -90,7 +90,6 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="6dp"
-            android:entries="@array/tareas_sugeridas"
             android:spinnerMode="dropdown" />
 
         <EditText
@@ -101,6 +100,15 @@
             android:hint="@string/agregar_tarea_personalizada_hint"
             android:importantForAutofill="no"
             android:inputType="textCapSentences" />
+
+        <!-- BUSCAR -->
+        <Button
+            android:id="@+id/btnBuscarTarea"
+            style="@style/Widget.TareasHogar.Boton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/agregar_buscar" />
 
         <!-- FRECUENCIA -->
         <TextView
@@ -156,9 +164,6 @@
             android:spinnerMode="dropdown" />
 
         <!-- RECORDATORIO -->
-
-        <!-- PRIORIDAD -->
-
         <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/swRecordatorio"
             android:layout_width="match_parent"
@@ -168,6 +173,7 @@
             android:text="@string/agregar_recordatorio"
             android:textColor="?attr/colorOnSurface" />
 
+        <!-- PRIORIDAD -->
         <TextView
             android:id="@+id/txtPrioridad"
             style="@style/Widget.TareasHogar.Etiqueta"
@@ -225,7 +231,8 @@
             android:text="@string/agregar_cancelar"
             android:textColor="?attr/colorPrimary"
             android:textSize="14sp"
-            android:onClick="btnCancelarAgregarOnClick"/>
+            android:clickable="true"
+            android:focusable="true" />
 
     </LinearLayout>
 
