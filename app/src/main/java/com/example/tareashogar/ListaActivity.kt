@@ -8,6 +8,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,6 +21,14 @@ class ListaActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val tareas = listOf(
+            Tarea("Barrer", "Patio", "Limpieza", "7", "Alguien", "baja", 5, "20/11/2026", "Pendiente"),
+            Tarea("Lavar loza", "Cocina", "Limpieza", "1", "Alguien", "baja", 5, "20/11/2026", "Pendiente"),
+            Tarea("Aspirar", "Interior", "Limpieza", "7", "Alguien", "baja", 5, "20/11/2026", "Pendiente")
+        )
+        val rvTareas = findViewById<RecyclerView>(R.id.rvTareas)
+        rvTareas.layoutManager = LinearLayoutManager(this)
+        rvTareas.adapter = TareaAdapter(tareas)
     }
     fun btnAgregarOnClick(view: View)
     {

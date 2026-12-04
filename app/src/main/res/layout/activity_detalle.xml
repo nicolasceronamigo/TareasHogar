@@ -53,7 +53,7 @@
             android:src="@drawable/escoba" />
 
         <TextView
-            android:id="@+id/txtTareaBarrer"
+            android:id="@+id/txtTarea"
             style="@style/Widget.TareasHogar.Titulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

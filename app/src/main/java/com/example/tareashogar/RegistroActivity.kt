@@ -25,7 +25,7 @@ class RegistroActivity : AppCompatActivity() {
         setContentView(R.layout.activity_registro)
 
         ViewCompat.setOnApplyWindowInsetsListener(
-            findViewById(R.id.pantallaRegistro)
+            findViewById(R.id.layRegistro)
         ) { v, insets ->
 
             val systemBars = insets.getInsets(
