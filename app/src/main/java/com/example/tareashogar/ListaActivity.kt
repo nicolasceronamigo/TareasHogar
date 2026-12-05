@@ -84,15 +84,8 @@ class ListaActivity : AppCompatActivity() {
 
         startActivity(intent)
     }
-
-    // ABRIR DETALLE
-    fun btnDetalleOnClick(view: View) {
-        val intent = Intent(this, DetalleActivity::class.java)
-        startActivity(intent)
-    }
-
-    // ABRIR ASISTENTE IA
-    fun btnIAOnClick(view: View) {
+    fun btnIAOnClick(view: View)
+    {
         val intent = Intent(this, IAActivity::class.java)
         startActivity(intent)
     }

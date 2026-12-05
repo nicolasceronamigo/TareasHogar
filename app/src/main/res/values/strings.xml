@@ -150,5 +150,6 @@
     <string name="descripcion_icono_agregar">Agregar tarea nueva</string>
     <string name="btn_detalle_a_lista">Volver a la lista</string>
     <string name="btn_IA">Asistente IA</string>
+    <string name="btn_marcar_realizada">Marcar Realizada</string>
 
 </resources>
