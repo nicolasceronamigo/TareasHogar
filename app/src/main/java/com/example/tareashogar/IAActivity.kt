@@ -1,9 +1,7 @@
 package com.example.tareashogar
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -39,39 +37,48 @@ class IAActivity : AppCompatActivity() {
             insets
         }
 
-        // CONECTAR COMPONENTES
+        // CONECTAR AREA DE RESPUESTA
+        val txtRespuestaIA =
+            findViewById<TextView>(R.id.txtRespuestaIA)
+
+        // LIMPIAR RESPUESTA INICIAL
+        txtRespuestaIA.text = ""
+    }
+
+    // BOTON PREGUNTAR A LA IA
+    fun btnPreguntarIAOnClick(view: View) {
+
         val edtPreguntaIA =
             findViewById<EditText>(R.id.edtPreguntaIA)
-
-        val btnPreguntarIA =
-            findViewById<Button>(R.id.btnPreguntarIA)
 
         val txtRespuestaIA =
             findViewById<TextView>(R.id.txtRespuestaIA)
 
-        // BOTON PREGUNTAR
-        btnPreguntarIA.setOnClickListener {
+        val pregunta =
+            edtPreguntaIA.text.toString().trim()
 
-            val pregunta = edtPreguntaIA.text.toString().trim()
+        // VALIDAR PREGUNTA VACIA
+        if (pregunta.isEmpty()) {
 
-            // VALIDAR PREGUNTA
-            if (pregunta.isEmpty()) {
+            txtRespuestaIA.text = ""
 
-                edtPreguntaIA.error = "Escribe tu pregunta"
-                edtPreguntaIA.requestFocus()
+            edtPreguntaIA.error =
+                "Escribe tu pregunta"
 
-                return@setOnClickListener
-            }
+            edtPreguntaIA.requestFocus()
 
-            // MOSTRAR RESPUESTA DE EJEMPLO
-            txtRespuestaIA.text =
-                getString(R.string.ia_respuesta_ejemplo)
+            return
         }
+
+        edtPreguntaIA.error = null
+
+        // MOSTRAR RESPUESTA DE EJEMPLO
+        txtRespuestaIA.text =
+            getString(R.string.ia_respuesta_ejemplo)
     }
 
-    fun btnListaOnClick(view: View)
-    {
-        val intent = Intent(this, ListaActivity::class.java)
-        startActivity(intent)
+    // VOLVER A LISTA
+    fun btnListaOnClick(view: View) {
+        finish()
     }
 }
