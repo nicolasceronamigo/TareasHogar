@@ -13,7 +13,8 @@ class TareaAdapter(private val tareas: List<Tarea>):
     class FilaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val txtTitulo: TextView = view.findViewById(R.id.txtTituloFila)
         val txtEstado: TextView = view.findViewById(R.id.txtEstadoFila)
-        val btnDetalle: Button = view.findViewById(R.id.btnDetalle)
+        val txtVecesFila: TextView = view.findViewById(R.id.txtVecesFila)
+        val btnMarcarRealizada: Button = view.findViewById(R.id.btnMarcarRealizadaFilaItem)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FilaViewHolder {
@@ -28,12 +29,28 @@ class TareaAdapter(private val tareas: List<Tarea>):
     override fun onBindViewHolder(holder: FilaViewHolder, position: Int) {
         val tarea = tareas[position]
         holder.txtTitulo.text = tarea.nombre
+
+        holder.btnMarcarRealizada.setOnClickListener {
+            if(tarea.estado != "Realizada"){
+                tarea.veces_realizada = tarea.veces_realizada + 1
+                tarea.estado = "Realizada"
+            }
+        }
+
         holder.txtEstado.text = tarea.estado
+        holder.txtVecesFila.text = "Veces Realizada: ${tarea.veces_realizada}"
 
         holder.itemView.setOnClickListener {
             val contexto = holder.itemView.context
             val intent = Intent(contexto, DetalleActivity::class.java)
             intent.putExtra("nombre", tarea.nombre)
+            intent.putExtra("zona", tarea.estado)
+            intent.putExtra("categoria", tarea.categoria)
+            intent.putExtra("frecuencia", tarea.frecuencia_dias)
+            intent.putExtra("responsable", tarea.responsable)
+            intent.putExtra("prioridad", tarea.prioridad)
+            intent.putExtra("veces_realizada", tarea.veces_realizada)
+            intent.putExtra("ultima_vez_realizada", tarea.ultima_vez_realizada)
             intent.putExtra("estado", tarea.estado)
             contexto.startActivity(intent)
         }

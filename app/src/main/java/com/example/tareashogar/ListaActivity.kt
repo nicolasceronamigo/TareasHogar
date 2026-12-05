@@ -39,11 +39,6 @@ class ListaActivity : AppCompatActivity() {
     {
         finish()
     }
-    fun btnDetalleOnClick(view: View)
-    {
-        val intent = Intent(this, DetalleActivity::class.java)
-        startActivity(intent)
-    }
     fun btnIAOnClick(view: View)
     {
         val intent = Intent(this, IAActivity::class.java)

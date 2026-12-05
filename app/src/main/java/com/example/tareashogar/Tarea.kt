@@ -7,7 +7,7 @@ data class Tarea(
     val frecuencia_dias: String,
     val responsable: String,
     val prioridad: String,
-    val veces_realizada: Int,
+    var veces_realizada: Int,
     val ultima_vez_realizada: String,
     var estado: String
 )
