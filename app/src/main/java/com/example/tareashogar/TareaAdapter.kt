@@ -35,6 +35,8 @@ class TareaAdapter(private val tareas: List<Tarea>):
                 tarea.veces_realizada = tarea.veces_realizada + 1
                 tarea.estado = "Realizada"
             }
+            holder.txtEstado.text = tarea.estado
+            holder.txtVecesFila.text = "Veces Realizada: ${tarea.veces_realizada}"
         }
 
         holder.txtEstado.text = tarea.estado
@@ -44,9 +46,9 @@ class TareaAdapter(private val tareas: List<Tarea>):
             val contexto = holder.itemView.context
             val intent = Intent(contexto, DetalleActivity::class.java)
             intent.putExtra("nombre", tarea.nombre)
-            intent.putExtra("zona", tarea.estado)
+            intent.putExtra("zona", tarea.zona)
             intent.putExtra("categoria", tarea.categoria)
-            intent.putExtra("frecuencia", tarea.frecuencia_dias)
+            intent.putExtra("frecuencia_dias", tarea.frecuencia_dias)
             intent.putExtra("responsable", tarea.responsable)
             intent.putExtra("prioridad", tarea.prioridad)
             intent.putExtra("veces_realizada", tarea.veces_realizada)

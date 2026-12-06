@@ -46,12 +46,12 @@ class ListaActivity : AppCompatActivity() {
             ),
             Tarea(
                 "Lavar loza", "Cocina", "Limpieza",
-                "1", "Alguien", "baja", 5,
+                "1", "Alguien", "baja", 6,
                 "20/11/2026", "Pendiente"
             ),
             Tarea(
                 "Aspirar", "Interior", "Limpieza",
-                "7", "Alguien", "baja", 5,
+                "7", "Alguien", "baja", 7,
                 "20/11/2026", "Pendiente"
             )
         )

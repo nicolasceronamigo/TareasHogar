@@ -130,13 +130,14 @@
     <string name="txt_num_realizada">0</string>
     <string name="txt_ultima_realizada">Última vez realizada</string>
     <string name="txt_fecha_ultima_realizada">Sin registros</string>
+    <string name="txt_estado">Estado</string>
     <string name="sw_realizada">Marcar como realizada</string>
 
     <string name="detalle_zona">Zona</string>
     <string name="detalle_zona_valor">Patio</string>
     <string name="detalle_categoria">Categoría</string>
     <string name="detalle_categoria_valor">Limpieza</string>
-    <string name="detalle_frecuencia">Frecuencia</string>
+    <string name="detalle_frecuencia">Frecuencia (días)</string>
     <string name="detalle_frecuencia_valor">Cada 3 días</string>
     <string name="detalle_responsable">Responsable</string>
     <string name="detalle_responsable_valor">Yo</string>

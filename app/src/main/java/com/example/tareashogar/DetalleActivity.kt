@@ -34,22 +34,24 @@ class DetalleActivity : AppCompatActivity() {
         val txtTarea = findViewById<TextView>(R.id.txtTarea)
         val txtValorZona = findViewById<TextView>(R.id.txtValorZona)
         val txtValorCategoria = findViewById<TextView>(R.id.txtValorCategoria)
-        val txtValorFreciencia = findViewById<TextView>(R.id.txtValorFrecuencia)
+        val txtValorFrecuencia = findViewById<TextView>(R.id.txtValorFrecuencia)
         val txtValorResponsable = findViewById<TextView>(R.id.txtValorResponsable)
         val txtValorPrioridad = findViewById<TextView>(R.id.txtValorPrioridad)
         val txtValorVecesRealizada = findViewById<TextView>(R.id.txtValorVecesRealizada)
         val txtUltimaRealizada = findViewById<TextView>(R.id.txtValorUltimaRealizada)
+        val txtEstado = findViewById<TextView>(R.id.txtValorEstado)
         val swEstado = findViewById<MaterialSwitch>(R.id.swRealizada)
         //endregion
         //region Asignaciones
         txtTarea.text = tarea
         txtValorZona.text = zona
         txtValorCategoria.text = categoria
-        txtValorFreciencia.text = frecuencia_dias
+        txtValorFrecuencia.text = frecuencia_dias
         txtValorResponsable.text = responsable
         txtValorPrioridad.text = prioridad
         txtValorVecesRealizada.text = veces_realizada.toString()
         txtUltimaRealizada.text = ultima_vez_realizada
+        txtEstado.text = estado
         swEstado.isChecked = estado == "Realizada"
 
         //endregion
