@@ -10,36 +10,33 @@
         android:roundIcon="@mipmap/raton_barriendo_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TareasHogar">
-
+        <activity
+            android:name=".NuevaTareaActivity"
+            android:exported="false" />
         <activity
             android:name=".DetalleActivity"
             android:exported="false" />
-
         <activity
             android:name=".ListaActivity"
             android:exported="false" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".RegistroActivity"
             android:exported="false" />
-
         <activity
             android:name=".IAActivity"
             android:exported="false" />
-
         <activity
             android:name=".AgregarActivity"
             android:exported="false" />
-
     </application>
 
 </manifest>

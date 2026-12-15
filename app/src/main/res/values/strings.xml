@@ -95,6 +95,14 @@
         <item>Sin asignar</item>
     </string-array>
 
+    <!-- PRIORIDADES -->
+    <string-array name="prioridades">
+        <item>Selecciona una prioridad</item>
+        <item>Alta</item>
+        <item>Media</item>
+        <item>Baja</item>
+    </string-array>
+
     <!-- INTELIGENCIA ARTIFICIAL -->
     <string name="ia_titulo">Asistente IA</string>
     <string name="ia_subtitulo">Consulta cómo organizar las tareas de tu hogar</string>
@@ -152,5 +160,17 @@
     <string name="btn_detalle_a_lista">Volver a la lista</string>
     <string name="btn_IA">Asistente IA</string>
     <string name="btn_marcar_realizada">Marcar Realizada</string>
+
+    <!-- NUEVA TAREA -->
+    <string name="buscar_nueva">¿No la encuentras? Agrégala a mano</string>
+    <string name="nueva_titulo">Nueva tarea</string>
+    <string name="nueva_hint_nombre">Nombre</string>
+    <string name="nueva_zona">Zona</string>
+    <string name="nueva_categoria">Categoría</string>
+    <string name="nueva_hint_frecuencia_dias">Frecuencia (días)</string>
+    <string name="nueva_hint_responsable">Responsable</string>
+    <string name="nueva_prioridad">Prioridad</string>
+    <string name="nueva_cancelar">Cancelar</string>
+    <string name="nueva_guardar">Guardar</string>
 
 </resources>
