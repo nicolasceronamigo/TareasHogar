@@ -7,9 +7,10 @@ import android.widget.Spinner
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.text.isDigitsOnly
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class NuevaTareaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,7 +34,7 @@ class NuevaTareaActivity : AppCompatActivity() {
         val spnPrioridad = findViewById<Spinner>(R.id.spnPrioridadNueva)
 
         val nombre = edtNombre.text.toString().trim()
-        val frecuencia_dias = edtFrecuenciaDias.text.toString().trim()
+        val frecuencia_dias = edtFrecuenciaDias.text.toString().toIntOrNull()
         val responsable = edtResponsable.text.toString().trim()
         val zona = spnZona.selectedItem.toString()
         val categoria = spnCategoria.selectedItem.toString()
@@ -42,6 +43,8 @@ class NuevaTareaActivity : AppCompatActivity() {
         val veces_realizada = 0
         val ultima_vez_realizada = "-/-/-"
         val estado = "Pendiente"
+
+        val str_frecuencia_dias = frecuencia_dias.toString()
         //endregion
 
         //region validaciones locales
@@ -50,12 +53,7 @@ class NuevaTareaActivity : AppCompatActivity() {
             edtNombre.requestFocus()
             return
         }
-        if (frecuencia_dias.isEmpty()) {
-            edtFrecuenciaDias.error = "Escribe la frecuencia"
-            edtFrecuenciaDias.requestFocus()
-            return
-        }
-        if (!frecuencia_dias.isDigitsOnly()) {
+        if (frecuencia_dias == null) {
             edtFrecuenciaDias.error = "Escribe un número"
             edtFrecuenciaDias.requestFocus()
             return
@@ -81,9 +79,30 @@ class NuevaTareaActivity : AppCompatActivity() {
 
         //endregion
 
-        Toast.makeText(this, "$nombre, $frecuencia_dias, $responsable, $zona, " +
-                "$categoria, $prioridad, $veces_realizada, $ultima_vez_realizada, $estado",
-            Toast.LENGTH_SHORT).show()
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val datos = hashMapOf(
+            "nombre" to nombre,
+            "zona" to zona,
+            "categoria" to categoria,
+            "frecuencia_dias" to str_frecuencia_dias,
+            "responsable" to responsable,
+            "prioridad" to prioridad,
+            "veces_realizada" to veces_realizada,
+            "ultima_vez_realizada" to ultima_vez_realizada,
+            "estado" to estado
+        )
+
+        val db = FirebaseFirestore.getInstance()
+        db.collection("usuarios").document(uid).collection("tareas")
+            .add(datos)
+            .addOnCompleteListener(this) { entregado ->
+                if (entregado.isSuccessful) {
+                    Toast.makeText(this, "Tarea guardada", Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this, "No se pudo guardar: ${entregado.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     fun btnCancelarOnClick(view: View)
