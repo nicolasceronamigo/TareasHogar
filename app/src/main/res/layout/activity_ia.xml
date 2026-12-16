@@ -112,7 +112,7 @@
             android:background="@drawable/bg_tarjeta"
             android:gravity="top|start"
             android:lineSpacingExtra="4dp"
-            android:text="@string/ia_respuesta_ejemplo"
+            tools:text="@string/ia_respuesta_ejemplo"
             android:textColor="?attr/colorOnSurface"
             android:textSize="14sp" />
 

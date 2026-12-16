@@ -101,7 +101,7 @@
     <string name="ia_pregunta_label">Escribe tu pregunta</string>
     <string name="ia_pregunta_hint">Ej.: ¿Cómo puedo organizar la limpieza de la cocina?</string>
     <string name="ia_boton">Preguntar a la IA</string>
-    <string name="ia_respuesta_titulo">Ejemplo de respuesta</string>
+    <string name="ia_respuesta_titulo">Respuesta</string>
 
     <string name="ia_respuesta_ejemplo">Puedes organizar la limpieza de tu cocina dividiendo las actividades en tres tareas:\n\n• Lavar los platos.\n• Limpiar las superficies.\n• Barrer y trapear el suelo.\n\nAsigna un responsable y una frecuencia para cada actividad.</string>
 
