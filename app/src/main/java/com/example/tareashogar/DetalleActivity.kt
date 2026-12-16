@@ -1,14 +1,17 @@
 package com.example.tareashogar
 
-import android.content.Intent
+
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class DetalleActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,6 +58,24 @@ class DetalleActivity : AppCompatActivity() {
         swEstado.isChecked = estado == "Realizada"
 
         //endregion
+    }
+
+    fun btnEliminarOnClick(view: View)
+    {
+        val id = intent.getStringExtra("id")!!
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val db = FirebaseFirestore.getInstance()
+        db.collection("usuarios").document(uid).collection("tareas")
+            .document(id)
+            .delete()
+            .addOnCompleteListener(this) { entregado ->
+                if (entregado.isSuccessful) {
+                    Toast.makeText(this, "Tarea eliminada", Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this, "No se pudo eliminar: ${entregado.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
     fun btnListaOnClick(view: View)
     {
