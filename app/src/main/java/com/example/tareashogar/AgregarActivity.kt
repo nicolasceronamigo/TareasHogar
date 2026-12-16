@@ -1,5 +1,6 @@
 package com.example.tareashogar
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
@@ -356,6 +357,13 @@ class AgregarActivity : AppCompatActivity() {
 
     // CANCELAR Y VOLVER A LISTA
     fun btnCancelarAgregarOnClick(view: View) {
+        finish()
+    }
+
+    fun btnNuevaOnClick(view: View)
+    {
+        val intent = Intent(this, NuevaTareaActivity::class.java)
+        startActivity(intent)
         finish()
     }
 

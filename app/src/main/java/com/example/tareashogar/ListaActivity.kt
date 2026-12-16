@@ -3,6 +3,7 @@ package com.example.tareashogar
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class ListaActivity : AppCompatActivity() {
 
@@ -37,30 +39,48 @@ class ListaActivity : AppCompatActivity() {
             insets
         }
 
-        // TAREAS DE EJEMPLO
-        val tareas = listOf(
-            Tarea(
-                "Barrer", "Patio", "Limpieza",
-                "7", "Alguien", "baja", 5,
-                "20/11/2026", "Pendiente"
-            ),
-            Tarea(
-                "Lavar loza", "Cocina", "Limpieza",
-                "1", "Alguien", "baja", 6,
-                "20/11/2026", "Pendiente"
-            ),
-            Tarea(
-                "Aspirar", "Interior", "Limpieza",
-                "7", "Alguien", "baja", 7,
-                "20/11/2026", "Pendiente"
-            )
-        )
-
         // CONFIGURAR LISTA
         val rvTareas = findViewById<RecyclerView>(R.id.rvTareas)
 
         rvTareas.layoutManager = LinearLayoutManager(this)
-        rvTareas.adapter = TareaAdapter(tareas)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        cargarTareas()
+    }
+
+    fun cargarTareas()
+    {
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val db = FirebaseFirestore.getInstance()
+        db.collection("usuarios").document(uid).collection("tareas")
+            .orderBy("nombre")
+            .get()
+            .addOnCompleteListener(this) { entregado ->
+                if (entregado.isSuccessful) {
+                    val tareas = mutableListOf<Tarea>()
+                    for (documento in entregado.result) {
+                        val tarea = Tarea(
+                            documento.id,
+                            documento.getString("nombre") ?: "",
+                            documento.getString("zona") ?: "",
+                            documento.getString("categoria") ?: "",
+                            documento.getString("frecuencia_dias") ?: "",
+                            documento.getString("responsable") ?: "",
+                            documento.getString("prioridad") ?: "",
+                            (documento.getLong("veces_realizada") ?: 0L).toInt(),
+                            documento.getString("ultima_vez_realizada") ?: "",
+                            documento.getString("estado") ?: "",
+                        )
+                        tareas.add(tarea)
+                    }
+                    val rvTareas = findViewById<RecyclerView>(R.id.rvTareas)
+                    rvTareas.adapter = TareaAdapter(tareas)
+                } else {
+                    Toast.makeText(this, "No se pudo leer: ${entregado.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     // ABRIR AGREGAR TAREA

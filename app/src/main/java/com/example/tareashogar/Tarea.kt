@@ -1,6 +1,7 @@
 package com.example.tareashogar
 
 data class Tarea(
+    val id: String,
     val nombre: String,
     val zona: String,
     val categoria: String,
